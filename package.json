@@ -20,6 +20,7 @@
     "@capacitor/android": "^7.6.11",
     "@capacitor/cli": "^7.6.11",
     "@capacitor/core": "^7.6.11",
+    "@capacitor/network": "^7.0.4",
     "@ionic/angular": "^8.8.21",
     "firebase": "^13.5.1",
     "ionicons": "^8.1.1",

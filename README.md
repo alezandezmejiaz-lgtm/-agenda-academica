@@ -26,7 +26,7 @@ $env:ANDROID_HOME = "$env:LOCALAPPDATA\Android\Sdk"
 El SDK informó de una ubicación duplicada para la plataforma 35; revise esa instalación antes de modificar o eliminar componentes compartidos.
 
 ## Datos y conectividad
-La ruta `users/{uid}/tasks/{id}` contiene `owner`, `title`, `completed`, `dueDate` (AAAA-MM-DD). Firestore usa caché persistente IndexedDB y cola de escrituras; los cambios pendientes se indican en el listado. La sesión debe haberse iniciado antes de perder conexión. Las operaciones rechazadas por el servidor producen un error al sincronizar. La caché puede permanecer en el dispositivo tras cerrar sesión: use solo dispositivos de confianza. Verifique el comportamiento de IndexedDB y modo avión en el WebView Android concreto antes de entregar.
+La ruta `users/{uid}/tasks/{id}` contiene `owner`, `title`, `completed`, `dueDate` (AAAA-MM-DD). Firestore usa caché persistente IndexedDB y cola de escrituras; los cambios pendientes se indican en el listado. Capacitor Network informa el estado de la red, no garantiza la disponibilidad del servidor. La sesión debe haberse iniciado antes de perder conexión. Las operaciones rechazadas por el servidor producen un error al sincronizar. La caché puede permanecer en el dispositivo tras cerrar sesión: use solo dispositivos de confianza.
 
 ## Diseño y reflexión
 - La nube permite recuperar datos en varios dispositivos; se necesitan autenticación y base de datos. Firestore es NoSQL, apropiado para documentos de tareas por usuario y caché sincronizable. Reglas, protección de cuentas, cuotas, privacidad y mantenimiento siguen siendo responsabilidad del desarrollador.
