@@ -14,8 +14,15 @@ Registrar fecha, dispositivo, pasos, resultado real y capturas después de confi
 | Título vacío | Mensaje claro; no se guarda | En emulador API 37 con cuenta A, se seleccionó fecha 21-12-2026 y se pulsó Guardar con título vacío: permaneció en el formulario y mostró «Indica un título de 1 a 120 caracteres y una fecha válida». Captura: `evidencias/titulo-vacio.png`. Espacios sin probar. |
 | Modo avión con sesión iniciada | Aviso, guardar y ver pendiente | Con cuenta A y emulador API 37 se guardó «Prueba offline emulador» y apareció pendiente de sincronización (`evidencias/tarea-modo-avion.png`). Falló el aviso general inicialmente; tras integrar Capacitor Network, modo avión mostró el aviso (`evidencias/aviso-modo-avion.png`). |
 | Reconexión | Cambios sincronizados | Al desactivar modo avión, el indicador de escritura pendiente desapareció y la tarea permaneció (`evidencias/tarea-sincronizada.png`). |
-| Cerrar y abrir | Tareas y cambios pendientes persisten | Con modo avión y escritura pendiente, se forzó el cierre y se abrió la aplicación: la sesión A y la tarea pendiente seguían visibles. |
+| Cerrar y abrir | Tareas y cambios pendientes persisten | Con modo avión y escritura pendiente, se ejecutó `am force-stop` y se abrió la aplicación: la sesión A y la tarea pendiente seguían visibles. Captura posterior: `evidencias/tarea-tras-reapertura.png`; la imagen por sí sola no demuestra el reinicio. |
 
 Las solicitudes directas se hicieron mediante Firestore REST desde el WebView autenticado como B; el estado HTTP se recogió sin imprimir el token. La tarea de prueba de A se conserva para posteriores comprobaciones o eliminación por su propietario.
 
 El usuario informa que Authentication, Firestore y reglas están configurados. Las capturas disponibles documentan la pantalla de acceso y las pruebas indicadas; el CRUD completo fue informado por el usuario y no tiene capturas propias.
+
+## Contraste con el documento de la actividad
+- Problema y servicio (20 %): justificación y responsabilidades documentadas en README y presentación.
+- Modelo (20 %): colección, identificador, propietario, título, estado y fecha documentados; bocetos de las tres pantallas en la presentación.
+- CRUD (30 %): implementado; autenticación y CRUD de ambas cuentas informados como probados manualmente por el usuario, sin capturas específicas de cada operación.
+- Seguridad y conectividad (20 %): solicitudes directas de B denegadas; modo avión, reapertura y reconexión comprobados en un emulador. La desaparición del indicador de escritura pendiente evidencia confirmación del servidor según el SDK; no se obtuvo una captura independiente de la consola de Firestore.
+- Evidencias y reflexión (10 %): capturas y resultados registrados y respuestas documentadas. La exposición en clase y la calificación corresponden al docente; no se puede garantizar un porcentaje de evaluación.
