@@ -11,7 +11,7 @@ Registrar fecha, dispositivo, pasos, resultado real y capturas después de confi
 | Persistencia real en Firestore | La tarea figura en el servidor | Pendiente de comprobación independiente; el listado por sí solo puede proceder de la caché. |
 | Aislamiento entre A y B | Cada cuenta ve solo sus tareas | Pendiente de prueba específica. |
 | Cuenta B consulta o modifica ID de A directamente | Permiso denegado por reglas | Pendiente |
-| Título vacío o espacios | Mensaje claro; no se guarda | Pendiente de prueba funcional |
+| Título vacío | Mensaje claro; no se guarda | En emulador API 37 con cuenta A, se seleccionó fecha 21-12-2026 y se pulsó Guardar con título vacío: permaneció en el formulario y mostró «Indica un título de 1 a 120 caracteres y una fecha válida». Captura: `evidencias/titulo-vacio.png`. Espacios sin probar. |
 | Modo avión con sesión iniciada | Aviso, guardar y ver pendiente | Pendiente en dispositivo |
 | Reconexión | Cambios sincronizados | Pendiente en dispositivo |
 | Cerrar y abrir | Tareas y cambios pendientes persisten | Pendiente en dispositivo |
