@@ -17,6 +17,14 @@ npx cap sync android
 ```
 Abra `android` en Android Studio. Use un JDK compatible con Gradle 8.11.1 y Android Gradle Plugin (por ejemplo JDK 17 o 21) y el SDK Android correspondiente. La configuración de Capacitor usa `com.luisdelgado.agendaacademica`. Compile y pruebe en un emulador o teléfono.
 
+En este equipo se compiló con JBR 21 sin cambiar Java global. Desde PowerShell, en `android`, ajuste `JAVA_HOME` solo para la sesión y ejecute Gradle:
+```powershell
+$env:JAVA_HOME = "$env:USERPROFILE\.jdks\jbr-21.0.11"
+$env:ANDROID_HOME = "$env:LOCALAPPDATA\Android\Sdk"
+.\gradlew.bat assembleDebug
+```
+El SDK informó de una ubicación duplicada para la plataforma 35; revise esa instalación antes de modificar o eliminar componentes compartidos.
+
 ## Datos y conectividad
 La ruta `users/{uid}/tasks/{id}` contiene `owner`, `title`, `completed`, `dueDate` (AAAA-MM-DD). Firestore usa caché persistente IndexedDB y cola de escrituras; los cambios pendientes se indican en el listado. La sesión debe haberse iniciado antes de perder conexión. Las operaciones rechazadas por el servidor producen un error al sincronizar. La caché puede permanecer en el dispositivo tras cerrar sesión: use solo dispositivos de confianza. Verifique el comportamiento de IndexedDB y modo avión en el WebView Android concreto antes de entregar.
 
@@ -28,4 +36,4 @@ La ruta `users/{uid}/tasks/{id}` contiene `owner`, `title`, `completed`, `dueDat
 - Boceto: acceso con correo/contraseña; lista con estado y acciones; formulario de título y fecha.
 
 ## Estado
-Compilación web comprobada. Las pruebas de extremo a extremo, despliegue de reglas, cuentas A/B, sincronización real y APK están pendientes; no se debe presentar como evidencia algo no ejecutado. Revise `PRUEBAS.md`. El indicador de red del navegador no garantiza conectividad con Firestore. `npm install` informó vulnerabilidades; revise `npm audit` antes de publicar.
+Compilaciones web y APK debug comprobadas. El usuario informa que los servicios y reglas están configurados, pero las pruebas de extremo a extremo, cuentas A/B y sincronización real siguen pendientes; no se debe presentar como evidencia algo no ejecutado. Revise `PRUEBAS.md`. El indicador de red del navegador no garantiza conectividad con Firestore. `npm install` informó vulnerabilidades; revise `npm audit` antes de publicar.

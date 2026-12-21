@@ -5,7 +5,7 @@ Registrar fecha, dispositivo, pasos, resultado real y capturas después de confi
 | Prueba | Esperado | Resultado real |
 |---|---|---|
 | Compilación web `npm run build` | Compila | Aprobada en este entorno también después de integrar la configuración Firebase; no verifica conexión, reglas ni Android. |
-| Compilación Android `assembleDebug` | Genera APK | Falló: Java de Android Studio produce class version 69, incompatible con Gradle 8.11.1. Usar JDK 17/21 y repetir. |
+| Compilación Android `assembleDebug` | Genera APK | Aprobada con JBR 21.0.11 y Gradle 8.11.1; con Java 25 había fallado por incompatibilidad. Gradle advirtió de una ubicación duplicada de SDK 35. No demuestra funcionamiento en dispositivo. |
 | Cuenta A crea tarea | Se ve en su lista | Pendiente: configuración de cuentas y servicios no verificada |
 | Cuenta B consulta o modifica ID de A directamente | Permiso denegado por reglas | Pendiente |
 | Título vacío o espacios | Mensaje claro; no se guarda | Pendiente de prueba funcional |
@@ -16,4 +16,4 @@ Registrar fecha, dispositivo, pasos, resultado real y capturas después de confi
 
 Para la prueba B, intente leer y escribir directamente la ruta de A desde una sesión B; comprobar solo que la lista esté vacía no demuestra la seguridad. Documente fallos y correcciones y añada capturas reales.
 
-Comprobación del entorno 21-12-2026: `adb devices -l` no mostró dispositivos ni emuladores. Posteriormente se incorporó la configuración pública del proyecto Firebase, pero no se han ejecutado pruebas de autenticación ni de Firestore ni verificado el despliegue de reglas. No hay capturas funcionales disponibles.
+Comprobación inicial del entorno: `adb devices -l` no mostró dispositivos ni emuladores. El usuario informa que Authentication, Firestore y reglas están configurados; aún no se ha verificado su funcionamiento. No hay capturas funcionales disponibles.
