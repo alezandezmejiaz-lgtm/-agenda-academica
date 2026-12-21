@@ -6,9 +6,9 @@ const slides = [
   ['Modelo de datos', 'users/{uid}/tasks/{id}\nowner: identificador del propietario\ntitle: título obligatorio\ncompleted: pendiente o completa\ndueDate: fecha límite AAAA-MM-DD'],
   ['Tres pantallas', 'Inicio: correo y contraseña.\nListado: tareas, estado, edición y eliminación con confirmación.\nFormulario: título y fecha límite.'],
   ['Seguridad y conectividad', 'Autenticación identifica al usuario; autorización controla acceso.\nReglas Firestore restringen lecturas y escrituras al propietario.\nCaché persistente y escrituras pendientes: reconexión verificada en el emulador.'],
-  ['Pruebas: estado real', 'El usuario informa autenticación y CRUD correctos con A y B.\nEn emulador: título vacío rechazado; escritura sin conexión conservada tras cierre y confirmada al reconectar.\nB no vio la tarea de A; lectura, creación, edición y eliminación directas: HTTP 403.\nEl aviso de desconexión falló inicialmente y se corrigió.'],
+  ['Pruebas: estado real', 'El usuario informa autenticación y CRUD correctos con A y B.\nEn emulador: título vacío rechazado; escritura sin conexión conservada tras cierre.\nFirestore REST confirmó la tarea con HTTP 200 tras reconectar.\nB no vio la tarea de A; acceso directo a la ruta de A: HTTP 403.'],
   ['Reflexión', 'Conflictos en un mismo campo: última escritura recibida.\nEvitar listeners duplicados, recargas y escrituras por cada pulsación.\nResponsabilidades: seguridad, privacidad, cuotas y mantenimiento.\nAntes de publicar: pruebas de reglas, dispositivos y dependencias.'],
-  ['Alcance y pendientes', 'La prueba directa verificó que B no puede leer ni escribir tareas de A.\nCRUD completo informado por el usuario, sin capturas propias.\nRepositorio: https://github.com/alezandezmejiaz-lgtm/-agenda-academica\nNo incluir credenciales secretas.']
+  ['Alcance y pendientes', 'La prueba directa verificó que B no puede leer ni escribir tareas de A.\nEl aviso de desconexión falló inicialmente y se corrigió.\nCRUD completo informado por el usuario, sin capturas propias.\nRepositorio: https://github.com/alezandezmejiaz-lgtm/-agenda-academica']
 ];
 for (const [title, body] of slides) { const s = pptx.addSlide(); s.background = {color:'F5F7FC'}; s.addText(title,{x:0.7,y:0.5,w:12,h:0.7,fontSize:28,bold:true,color:'273C9A'}); s.addText(body,{x:0.8,y:1.55,w:11.8,h:4.8,fontSize:21,color:'263247',breakLine:false, valign:'top'}); }
 const evidence = pptx.addSlide(); evidence.background = {color:'F5F7FC'};
@@ -31,5 +31,5 @@ for (const [i,path,label] of [[0,'evidencias/tarea-modo-avion.png','Sin conexió
   sync.addText(label,{x:0.8+i*4.15,y:1.0,w:3.5,h:0.4,fontSize:16,align:'center'});
   sync.addImage({path,x:1.6+i*4.15,y:1.5,w:2.15,h:4.78});
 }
-sync.addText('La captura posterior no demuestra por sí sola el reinicio; la consola Firestore no se consultó de forma independiente.',{x:0.7,y:6.5,w:12,h:0.5,fontSize:12,color:'596579'});
+sync.addText('Consulta directa Firestore REST: HTTP 200. Vídeo: evidencias/reapertura-agenda.mp4 (cierre forzado mediante ADB).',{x:0.7,y:6.5,w:12,h:0.5,fontSize:12,color:'596579'});
 pptx.writeFile({fileName:'Presentacion-Agenda-Academica.pptx'});
