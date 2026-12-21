@@ -1,0 +1,31 @@
+# Agenda académica en la nube
+
+Aplicación independiente Ionic + Angular + Capacitor, configurada para el proyecto Firebase `agenda-academica-11313`. No se ha comprobado la activación de Authentication ni Firestore; no se han activado servicios de pago desde este entorno.
+
+## Preparación Firebase
+1. Verifique el plan y los límites gratuitos del proyecto Firebase, sin habilitar facturación. Los límites gratuitos no garantizan disponibilidad ilimitada.
+2. La configuración pública de la aplicación **web** está en `src/app/firebase.config.ts`. No incluya claves de servicio ni contraseñas en Git.
+3. Active Authentication con correo y contraseña y cree dos usuarios de prueba en la consola. Cree Firestore y publique el contenido de `firestore.rules` desde la consola antes de utilizar datos reales.
+4. Verifique la configuración y las reglas con las pruebas en `PRUEBAS.md`. Las reglas restringen `users/{uid}/tasks/{id}` al UID autenticado y validan los campos.
+
+## Ejecutar
+```powershell
+npm ci
+npm start
+npm run build
+npx cap sync android
+```
+Abra `android` en Android Studio. Use un JDK compatible con Gradle 8.11.1 y Android Gradle Plugin (por ejemplo JDK 17 o 21) y el SDK Android correspondiente. La configuración de Capacitor usa `com.luisdelgado.agendaacademica`. Compile y pruebe en un emulador o teléfono.
+
+## Datos y conectividad
+La ruta `users/{uid}/tasks/{id}` contiene `owner`, `title`, `completed`, `dueDate` (AAAA-MM-DD). Firestore usa caché persistente IndexedDB y cola de escrituras; los cambios pendientes se indican en el listado. La sesión debe haberse iniciado antes de perder conexión. Las operaciones rechazadas por el servidor producen un error al sincronizar. La caché puede permanecer en el dispositivo tras cerrar sesión: use solo dispositivos de confianza. Verifique el comportamiento de IndexedDB y modo avión en el WebView Android concreto antes de entregar.
+
+## Diseño y reflexión
+- La nube permite recuperar datos en varios dispositivos; se necesitan autenticación y base de datos. Firestore es NoSQL, apropiado para documentos de tareas por usuario y caché sincronizable. Reglas, protección de cuentas, cuotas, privacidad y mantenimiento siguen siendo responsabilidad del desarrollador.
+- Autenticación identifica; autorización decide qué datos puede usar cada identidad. El acceso se controla en reglas, no solo en la interfaz.
+- En cambios concurrentes del mismo campo Firestore aplica la última escritura recibida; se debe evaluar control de versiones si importa preservar conflictos.
+- Listeners duplicados, recargas frecuentes y guardar cada pulsación generan operaciones innecesarias. Antes de publicar: probar reglas y dispositivos, accesibilidad, errores de caché, recuperación, cuotas y dependencias.
+- Boceto: acceso con correo/contraseña; lista con estado y acciones; formulario de título y fecha.
+
+## Estado
+Compilación web comprobada. Las pruebas de extremo a extremo, despliegue de reglas, cuentas A/B, sincronización real y APK están pendientes; no se debe presentar como evidencia algo no ejecutado. Revise `PRUEBAS.md`. El indicador de red del navegador no garantiza conectividad con Firestore. `npm install` informó vulnerabilidades; revise `npm audit` antes de publicar.
