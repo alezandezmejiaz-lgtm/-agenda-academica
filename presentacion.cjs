@@ -6,9 +6,9 @@ const slides = [
   ['Modelo de datos', 'users/{uid}/tasks/{id}\nowner: identificador del propietario\ntitle: título obligatorio\ncompleted: pendiente o completa\ndueDate: fecha límite AAAA-MM-DD'],
   ['Tres pantallas', 'Inicio: correo y contraseña.\nListado: tareas, estado, edición y eliminación con confirmación.\nFormulario: título y fecha límite.'],
   ['Seguridad y conectividad', 'Autenticación identifica al usuario; autorización controla acceso.\nReglas Firestore restringen lecturas y escrituras al propietario.\nCaché persistente y escrituras pendientes: sincronización al reconectar; validar en Android.'],
-  ['Pruebas: estado real', 'Compilación web: aprobada.\nAPK debug: compilación aprobada con JDK 21 y Gradle 8.11.1.\nCuentas A/B, permisos, modo avión, reconexión y persistencia: PENDIENTES.\nAñadir capturas y resultados reales después de ejecutarlas.'],
+  ['Pruebas: estado real', 'Compilaciones web y APK debug: aprobadas.\nEl usuario informa autenticación y CRUD correctos con A y B en Android.\nPermisos directos, modo avión, reconexión y persistencia: PENDIENTES.\nCaptura disponible: pantalla de inicio; no demuestra CRUD.'],
   ['Reflexión', 'Conflictos en un mismo campo: última escritura recibida.\nEvitar listeners duplicados, recargas y escrituras por cada pulsación.\nResponsabilidades: seguridad, privacidad, cuotas y mantenimiento.\nAntes de publicar: pruebas de reglas, dispositivos y dependencias.'],
-  ['Entrega pendiente', 'El usuario informa que Authentication, Firestore y reglas están configurados.\nVerificar cuentas, reglas y pruebas; agregar evidencias reales.\nRepositorio: https://github.com/alezandezmejiaz-lgtm/-agenda-academica\nNo incluir credenciales secretas.']
+  ['Entrega pendiente', 'El usuario informa que Authentication, Firestore y reglas están configurados.\nVerificar permisos y conectividad; agregar evidencias reales.\nRepositorio: https://github.com/alezandezmejiaz-lgtm/-agenda-academica\nNo incluir credenciales secretas.']
 ];
 for (const [title, body] of slides) { const s = pptx.addSlide(); s.background = {color:'F5F7FC'}; s.addText(title,{x:0.7,y:0.5,w:12,h:0.7,fontSize:28,bold:true,color:'273C9A'}); s.addText(body,{x:0.8,y:1.55,w:11.8,h:4.8,fontSize:21,color:'263247',breakLine:false, valign:'top'}); }
 pptx.writeFile({fileName:'Presentacion-Agenda-Academica.pptx'});
