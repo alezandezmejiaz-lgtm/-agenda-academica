@@ -36,4 +36,4 @@ La ruta `users/{uid}/tasks/{id}` contiene `owner`, `title`, `completed`, `dueDat
 - Boceto: acceso con correo/contraseña; lista con estado y acciones; formulario de título y fecha.
 
 ## Estado
-Compilaciones web y APK debug comprobadas. El usuario informa que probó autenticación y CRUD con ambas cuentas en Android. Se verificaron en el emulador la escritura sin conexión, persistencia tras cierre y confirmación de sincronización. Sigue pendiente comprobar el aislamiento y acceso directo entre usuarios. Revise `PRUEBAS.md`. El indicador de red no garantiza conectividad con Firestore. `npm install` informó vulnerabilidades; revise `npm audit` antes de publicar.
+Compilaciones web y APK debug comprobadas. El usuario informa que probó autenticación y CRUD con ambas cuentas en Android. Se verificaron en el emulador la escritura sin conexión, persistencia tras cierre y confirmación de sincronización; una lectura y una creación directas de B en la ruta de A fueron denegadas. Revise los límites y evidencias en `PRUEBAS.md`. El indicador de red no garantiza conectividad con Firestore. `npm install` informó vulnerabilidades; revise `npm audit` antes de publicar.
