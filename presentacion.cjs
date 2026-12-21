@@ -6,7 +6,7 @@ const slides = [
   ['Modelo de datos', 'users/{uid}/tasks/{id}\nowner: identificador del propietario\ntitle: título obligatorio\ncompleted: pendiente o completa\ndueDate: fecha límite AAAA-MM-DD'],
   ['Tres pantallas', 'Inicio: correo y contraseña.\nListado: tareas, estado, edición y eliminación con confirmación.\nFormulario: título y fecha límite.'],
   ['Seguridad y conectividad', 'Autenticación identifica al usuario; autorización controla acceso.\nReglas Firestore restringen lecturas y escrituras al propietario.\nCaché persistente y escrituras pendientes: sincronización al reconectar; validar en Android.'],
-  ['Pruebas: estado real', 'Compilaciones web y APK debug: aprobadas.\nEl usuario informa autenticación y CRUD correctos con A y B en Android.\nPermisos directos, modo avión, reconexión y persistencia: PENDIENTES.\nCaptura disponible: pantalla de inicio; no demuestra CRUD.'],
+  ['Pruebas: estado real', 'El usuario informa autenticación y CRUD correctos con A y B.\nEn emulador: título vacío rechazado; escritura sin conexión conservada tras cierre y confirmada al reconectar.\nEl aviso de desconexión falló inicialmente y se corrigió.\nAislamiento y acceso directo entre cuentas: PENDIENTES.'],
   ['Reflexión', 'Conflictos en un mismo campo: última escritura recibida.\nEvitar listeners duplicados, recargas y escrituras por cada pulsación.\nResponsabilidades: seguridad, privacidad, cuotas y mantenimiento.\nAntes de publicar: pruebas de reglas, dispositivos y dependencias.'],
   ['Entrega pendiente', 'El usuario informa que Authentication, Firestore y reglas están configurados.\nVerificar permisos y conectividad; agregar evidencias reales.\nRepositorio: https://github.com/alezandezmejiaz-lgtm/-agenda-academica\nNo incluir credenciales secretas.']
 ];
